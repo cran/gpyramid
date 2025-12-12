@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Shoji Taniguchi" />
+
+
+<title>Introduction</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+<style type="text/css">body {
+background-color: #fff;
+margin: 1em auto;
+max-width: 700px;
+overflow: visible;
+padding-left: 2em;
+padding-right: 2em;
+font-family: "Open Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+font-size: 14px;
+line-height: 1.35;
+}
+#TOC {
+clear: both;
+margin: 0 0 10px 10px;
+padding: 4px;
+width: 400px;
+border: 1px solid #CCCCCC;
+border-radius: 5px;
+background-color: #f6f6f6;
+font-size: 13px;
+line-height: 1.3;
+}
+#TOC .toctitle {
+font-weight: bold;
+font-size: 15px;
+margin-left: 5px;
+}
+#TOC ul {
+padding-left: 40px;
+margin-left: -1.5em;
+margin-top: 5px;
+margin-bottom: 5px;
+}
+#TOC ul ul {
+margin-left: -2em;
+}
+#TOC li {
+line-height: 16px;
+}
+table {
+margin: 1em auto;
+border-width: 1px;
+border-color: #DDDDDD;
+border-style: outset;
+border-collapse: collapse;
+}
+table th {
+border-width: 2px;
+padding: 5px;
+border-style: inset;
+}
+table td {
+border-width: 1px;
+border-style: inset;
+line-height: 18px;
+padding: 5px 5px;
+}
+table, table th, table td {
+border-left-style: none;
+border-right-style: none;
+}
+table thead, table tr.even {
+background-color: #f7f7f7;
+}
+p {
+margin: 0.5em 0;
+}
+blockquote {
+background-color: #f6f6f6;
+padding: 0.25em 0.75em;
+}
+hr {
+border-style: solid;
+border: none;
+border-top: 1px solid #777;
+margin: 28px 0;
+}
+dl {
+margin-left: 0;
+}
+dl dd {
+margin-bottom: 13px;
+margin-left: 13px;
+}
+dl dt {
+font-weight: bold;
+}
+ul {
+margin-top: 0;
+}
+ul li {
+list-style: circle outside;
+}
+ul ul {
+margin-bottom: 0;
+}
+pre, code {
+background-color: #f7f7f7;
+border-radius: 3px;
+color: #333;
+white-space: pre-wrap; 
+}
+pre {
+border-radius: 3px;
+margin: 5px 0px 10px 0px;
+padding: 10px;
+}
+pre:not([class]) {
+background-color: #f7f7f7;
+}
+code {
+font-family: Consolas, Monaco, 'Courier New', monospace;
+font-size: 85%;
+}
+p > code, li > code {
+padding: 2px 0px;
+}
+div.figure {
+text-align: center;
+}
+img {
+background-color: #FFFFFF;
+padding: 2px;
+border: 1px solid #DDDDDD;
+border-radius: 3px;
+border: 1px solid #CCCCCC;
+margin: 0 5px;
+}
+h1 {
+margin-top: 0;
+font-size: 35px;
+line-height: 40px;
+}
+h2 {
+border-bottom: 4px solid #f7f7f7;
+padding-top: 10px;
+padding-bottom: 2px;
+font-size: 145%;
+}
+h3 {
+border-bottom: 2px solid #f7f7f7;
+padding-top: 10px;
+font-size: 120%;
+}
+h4 {
+border-bottom: 1px solid #f7f7f7;
+margin-left: 8px;
+font-size: 105%;
+}
+h5, h6 {
+border-bottom: 1px solid #ccc;
+font-size: 105%;
+}
+a {
+color: #0033dd;
+text-decoration: none;
+}
+a:hover {
+color: #6666ff; }
+a:visited {
+color: #800080; }
+a:visited:hover {
+color: #BB00BB; }
+a[href^="http:"] {
+text-decoration: underline; }
+a[href^="https:"] {
+text-decoration: underline; }
+
+code > span.kw { color: #555; font-weight: bold; } 
+code > span.dt { color: #902000; } 
+code > span.dv { color: #40a070; } 
+code > span.bn { color: #d14; } 
+code > span.fl { color: #d14; } 
+code > span.ch { color: #d14; } 
+code > span.st { color: #d14; } 
+code > span.co { color: #888888; font-style: italic; } 
+code > span.ot { color: #007020; } 
+code > span.al { color: #ff0000; font-weight: bold; } 
+code > span.fu { color: #900; font-weight: bold; } 
+code > span.er { color: #a61717; background-color: #e3d2d2; } 
+</style>
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">Introduction</h1>
+<h4 class="author">Shoji Taniguchi</h4>
+
+
+
+<div id="introduction-to-gpyramid-package" class="section level2">
+<h2>0. Introduction to gpyramid package</h2>
+<p>R package <code>gpyramid</code> has been designed for gene
+pyrammiding in plant breeding.</p>
+<p>The gene pyramidding was formulated by Servin et al. (2004) &lt;DOI:
+10.1534/genetics.103.023358&gt;.</p>
+<p>This document describes how to conduct the same calculation as Servin
+et al. (2004) in the R environment.</p>
+</div>
+<div id="set-up" class="section level2">
+<h2>1. Set up</h2>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">library</span>(gpyramid)</span>
+<span id="cb1-2"><a href="#cb1-2" tabindex="-1"></a><span class="fu">library</span>(ape)</span>
+<span id="cb1-3"><a href="#cb1-3" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb1-4"><a href="#cb1-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-5"><a href="#cb1-5" tabindex="-1"></a><span class="co">#&gt; Attaching package: &#39;dplyr&#39;</span></span>
+<span id="cb1-6"><a href="#cb1-6" tabindex="-1"></a><span class="co">#&gt; The following object is masked from &#39;package:ape&#39;:</span></span>
+<span id="cb1-7"><a href="#cb1-7" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-8"><a href="#cb1-8" tabindex="-1"></a><span class="co">#&gt;     where</span></span>
+<span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:stats&#39;:</span></span>
+<span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a><span class="co">#&gt;     filter, lag</span></span>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a><span class="co">#&gt; The following objects are masked from &#39;package:base&#39;:</span></span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a><span class="co">#&gt;     intersect, setdiff, setequal, union</span></span></code></pre></div>
+</div>
+<div id="prepare-data" class="section level2">
+<h2>2. Prepare data</h2>
+<div id="gene-data" class="section level3">
+<h3>2.1 Gene data</h3>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>line_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">line =</span> <span class="fu">c</span>(<span class="st">&quot;x1&quot;</span>, <span class="st">&quot;x2&quot;</span>, <span class="st">&quot;x3&quot;</span>, <span class="st">&quot;x4&quot;</span>),</span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>                      <span class="at">gene1 =</span> <span class="fu">c</span>(<span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;B&quot;</span>),</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>                      <span class="at">gene2 =</span> <span class="fu">c</span>(<span class="st">&quot;B&quot;</span>, <span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;B&quot;</span>),</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a>                      <span class="at">gene3 =</span> <span class="fu">c</span>(<span class="st">&quot;B&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;A&quot;</span>, <span class="st">&quot;B&quot;</span>),</span>
+<span id="cb2-5"><a href="#cb2-5" tabindex="-1"></a>                      <span class="at">gene4 =</span> <span class="fu">c</span>(<span class="st">&quot;B&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;B&quot;</span>, <span class="st">&quot;A&quot;</span>))</span>
+<span id="cb2-6"><a href="#cb2-6" tabindex="-1"></a></span>
+<span id="cb2-7"><a href="#cb2-7" tabindex="-1"></a>line_df</span>
+<span id="cb2-8"><a href="#cb2-8" tabindex="-1"></a><span class="co">#&gt;   line gene1 gene2 gene3 gene4</span></span>
+<span id="cb2-9"><a href="#cb2-9" tabindex="-1"></a><span class="co">#&gt; 1   x1     A     B     B     B</span></span>
+<span id="cb2-10"><a href="#cb2-10" tabindex="-1"></a><span class="co">#&gt; 2   x2     B     A     B     B</span></span>
+<span id="cb2-11"><a href="#cb2-11" tabindex="-1"></a><span class="co">#&gt; 3   x3     B     B     A     B</span></span>
+<span id="cb2-12"><a href="#cb2-12" tabindex="-1"></a><span class="co">#&gt; 4   x4     B     B     B     A</span></span></code></pre></div>
+</div>
+<div id="position-data" class="section level3">
+<h3>2.2 Position data</h3>
+<div class="sourceCode" id="cb3"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" tabindex="-1"></a>position_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Gene =</span> <span class="fu">c</span>(<span class="st">&quot;g1&quot;</span>, <span class="st">&quot;g2&quot;</span>, <span class="st">&quot;g3&quot;</span>, <span class="st">&quot;g4&quot;</span>),</span>
+<span id="cb3-2"><a href="#cb3-2" tabindex="-1"></a>                          <span class="at">Chr =</span> <span class="fu">c</span>(<span class="st">&quot;1A&quot;</span>, <span class="st">&quot;1A&quot;</span>, <span class="st">&quot;1A&quot;</span>, <span class="st">&quot;1A&quot;</span>),</span>
+<span id="cb3-3"><a href="#cb3-3" tabindex="-1"></a>                          <span class="at">cM =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">20</span>, <span class="dv">40</span>, <span class="dv">60</span>))</span>
+<span id="cb3-4"><a href="#cb3-4" tabindex="-1"></a>position_df</span>
+<span id="cb3-5"><a href="#cb3-5" tabindex="-1"></a><span class="co">#&gt;   Gene Chr cM</span></span>
+<span id="cb3-6"><a href="#cb3-6" tabindex="-1"></a><span class="co">#&gt; 1   g1  1A  0</span></span>
+<span id="cb3-7"><a href="#cb3-7" tabindex="-1"></a><span class="co">#&gt; 2   g2  1A 20</span></span>
+<span id="cb3-8"><a href="#cb3-8" tabindex="-1"></a><span class="co">#&gt; 3   g3  1A 40</span></span>
+<span id="cb3-9"><a href="#cb3-9" tabindex="-1"></a><span class="co">#&gt; 4   g4  1A 60</span></span></code></pre></div>
+</div>
+<div id="preprosessing" class="section level3">
+<h3>2.3 Preprosessing</h3>
+<div id="generate-haplotype-dataframe-from-row-data" class="section level4">
+<h4>Generate haplotype dataframe from row data</h4>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>gene_dat <span class="ot">&lt;-</span> <span class="fu">util_haplo</span>(line_df, <span class="at">target =</span> <span class="st">&quot;A&quot;</span>, <span class="at">non_target =</span> <span class="st">&quot;B&quot;</span>, <span class="at">hetero =</span> <span class="st">&quot;H&quot;</span>, <span class="at">line_cul =</span> <span class="st">&quot;line&quot;</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>gene_df1 <span class="ot">&lt;-</span> gene_dat[[<span class="dv">1</span>]]</span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>gene_df2 <span class="ot">&lt;-</span> gene_dat[[<span class="dv">2</span>]]</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>line_id <span class="ot">&lt;-</span> gene_dat[[<span class="dv">3</span>]]</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="fu">colnames</span>(gene_df1) <span class="ot">&lt;-</span> line_id</span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="fu">colnames</span>(gene_df2) <span class="ot">&lt;-</span> line_id</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a></span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>gene_df1</span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;      x1 x2 x3 x4</span></span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; [1,]  1  0  0  0</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; [2,]  0  1  0  0</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; [3,]  0  0  1  0</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; [4,]  0  0  0  1</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a>gene_df2</span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt;      x1 x2 x3 x4</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; [1,]  1  0  0  0</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; [2,]  0  1  0  0</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt; [3,]  0  0  1  0</span></span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; [4,]  0  0  0  1</span></span></code></pre></div>
+</div>
+<div id="generate-recombination-probability-matrix-from-raw-data" class="section level4">
+<h4>Generate recombination probability matrix from raw data</h4>
+<div class="sourceCode" id="cb5"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" tabindex="-1"></a>recom_mat <span class="ot">&lt;-</span> <span class="fu">util_recom_mat</span>(position_df, <span class="st">&quot;cM&quot;</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" tabindex="-1"></a>recom_mat</span>
+<span id="cb5-3"><a href="#cb5-3" tabindex="-1"></a><span class="co">#&gt;           [,1]      [,2]      [,3]      [,4]</span></span>
+<span id="cb5-4"><a href="#cb5-4" tabindex="-1"></a><span class="co">#&gt; [1,] 0.0000000 0.1648400 0.2753355 0.3494029</span></span>
+<span id="cb5-5"><a href="#cb5-5" tabindex="-1"></a><span class="co">#&gt; [2,] 0.1648400 0.0000000 0.1648400 0.2753355</span></span>
+<span id="cb5-6"><a href="#cb5-6" tabindex="-1"></a><span class="co">#&gt; [3,] 0.2753355 0.1648400 0.0000000 0.1648400</span></span>
+<span id="cb5-7"><a href="#cb5-7" tabindex="-1"></a><span class="co">#&gt; [4,] 0.3494029 0.2753355 0.1648400 0.0000000</span></span></code></pre></div>
+</div>
+</div>
+</div>
+<div id="find-parent-sets-from-candidate-lines-cultivars" class="section level2">
+<h2>3. Find parent sets from candidate lines (cultivars)</h2>
+<p>Fron candidate lines, <code>findPset</code> function returns the
+parent sets for gene pyramidding.</p>
+<p>In this example, only one parent set was returned.</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>line_comb_lis <span class="ot">&lt;-</span> <span class="fu">findPset</span>(gene_df1, gene_df2, line_id)</span>
+<span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>line_comb_lis</span>
+<span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
+<span id="cb6-4"><a href="#cb6-4" tabindex="-1"></a><span class="co">#&gt; [1] &quot;x1&quot; &quot;x2&quot; &quot;x3&quot; &quot;x4&quot;</span></span></code></pre></div>
+</div>
+<div id="calculate-the-number-of-necessary-individuals-and-generations" class="section level2">
+<h2>4. Calculate the number of necessary individuals and
+generations</h2>
+<p><code>calcCostAll</code> function calculates the number of necessary
+individuals and generations as the crossing cost for all the crossing
+schemes.</p>
+<p>Given parent sets for gene pyramidding, <code>calCostAll</code>
+function simulates all the crossing schemes and calculates the number of
+necessary individuals and generations as the cost of gene
+pyramidding.</p>
+<p><code>calcCostAll</code> function returns the
+<code>gpyramid_all</code> object, which contains information of all the
+crossing schemes.</p>
+<p>Here, <code>getFromAll</code> function get one crossing scheme from
+<code>gpyramid_all</code> object.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>rslt <span class="ot">&lt;-</span> <span class="fu">calcCostAll</span>(line_comb_lis, gene_df1, gene_df2, recom_mat, </span>
+<span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>                    <span class="at">prob_total =</span> <span class="fl">0.99</span>, <span class="at">last_cross =</span> T, <span class="at">last_selfing =</span> T)</span>
+<span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a>rslt<span class="sc">$</span>cost_all</span>
+<span id="cb7-4"><a href="#cb7-4" tabindex="-1"></a><span class="co">#&gt; # A tibble: 15 × 6</span></span>
+<span id="cb7-5"><a href="#cb7-5" tabindex="-1"></a><span class="co">#&gt;    cross_id n_generation N_total n_parent line_comb_id TR_id</span></span>
+<span id="cb7-6"><a href="#cb7-6" tabindex="-1"></a><span class="co">#&gt;       &lt;dbl&gt;        &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;        &lt;dbl&gt; &lt;dbl&gt;</span></span>
+<span id="cb7-7"><a href="#cb7-7" tabindex="-1"></a><span class="co">#&gt;  1        1            3     887        4            1     1</span></span>
+<span id="cb7-8"><a href="#cb7-8" tabindex="-1"></a><span class="co">#&gt;  2        2            2    2908        4            1     2</span></span>
+<span id="cb7-9"><a href="#cb7-9" tabindex="-1"></a><span class="co">#&gt;  3        3            3     714        4            1     3</span></span>
+<span id="cb7-10"><a href="#cb7-10" tabindex="-1"></a><span class="co">#&gt;  4        4            3     733        4            1     4</span></span>
+<span id="cb7-11"><a href="#cb7-11" tabindex="-1"></a><span class="co">#&gt;  5        5            3     650        4            1     5</span></span>
+<span id="cb7-12"><a href="#cb7-12" tabindex="-1"></a><span class="co">#&gt;  6        6            2     961        4            1     6</span></span>
+<span id="cb7-13"><a href="#cb7-13" tabindex="-1"></a><span class="co">#&gt;  7        7            3     650        4            1     7</span></span>
+<span id="cb7-14"><a href="#cb7-14" tabindex="-1"></a><span class="co">#&gt;  8        8            3     325        4            1     8</span></span>
+<span id="cb7-15"><a href="#cb7-15" tabindex="-1"></a><span class="co">#&gt;  9        9            3     325        4            1     9</span></span>
+<span id="cb7-16"><a href="#cb7-16" tabindex="-1"></a><span class="co">#&gt; 10       10            3     325        4            1    10</span></span>
+<span id="cb7-17"><a href="#cb7-17" tabindex="-1"></a><span class="co">#&gt; 11       11            3     887        4            1    11</span></span>
+<span id="cb7-18"><a href="#cb7-18" tabindex="-1"></a><span class="co">#&gt; 12       12            3     733        4            1    12</span></span>
+<span id="cb7-19"><a href="#cb7-19" tabindex="-1"></a><span class="co">#&gt; 13       13            2    1001        4            1    13</span></span>
+<span id="cb7-20"><a href="#cb7-20" tabindex="-1"></a><span class="co">#&gt; 14       14            3     714        4            1    14</span></span>
+<span id="cb7-21"><a href="#cb7-21" tabindex="-1"></a><span class="co">#&gt; 15       15            3     325        4            1    15</span></span></code></pre></div>
+<div id="fig-4a-servin-et-al.-2004" class="section level3">
+<h3>4.1 Fig 4a (Servin et al., 2004)</h3>
+<p>Fig 4a in Servin et al. (2004) corresponds to
+<code>cross_id = 15</code> in the above <code>gpyramid_all</code>
+object.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>rslt_one <span class="ot">&lt;-</span> <span class="fu">getFromAll</span>(rslt, <span class="at">cross_id =</span> <span class="dv">15</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">summary</span>(rslt_one)</span>
+<span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a><span class="co">#&gt; Number of necessary plants for each crossing</span></span>
+<span id="cb8-4"><a href="#cb8-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-5"><a href="#cb8-5" tabindex="-1"></a><span class="co">#&gt;         nodeid n_plant</span></span>
+<span id="cb8-6"><a href="#cb8-6" tabindex="-1"></a><span class="co">#&gt; 1       node_6       1</span></span>
+<span id="cb8-7"><a href="#cb8-7" tabindex="-1"></a><span class="co">#&gt; 2       node_7      70</span></span>
+<span id="cb8-8"><a href="#cb8-8" tabindex="-1"></a><span class="co">#&gt; 3       node_5      84</span></span>
+<span id="cb8-9"><a href="#cb8-9" tabindex="-1"></a><span class="co">#&gt; 4   last cross     102</span></span>
+<span id="cb8-10"><a href="#cb8-10" tabindex="-1"></a><span class="co">#&gt; 5 last selfing      68</span></span>
+<span id="cb8-11"><a href="#cb8-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-12"><a href="#cb8-12" tabindex="-1"></a><span class="co">#&gt; Target haplotype of crossing</span></span>
+<span id="cb8-13"><a href="#cb8-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-14"><a href="#cb8-14" tabindex="-1"></a><span class="co">#&gt; nodeid=5</span></span>
+<span id="cb8-15"><a href="#cb8-15" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb8-16"><a href="#cb8-16" tabindex="-1"></a><span class="co">#&gt; 1    0    1</span></span>
+<span id="cb8-17"><a href="#cb8-17" tabindex="-1"></a><span class="co">#&gt; 2    0    1</span></span>
+<span id="cb8-18"><a href="#cb8-18" tabindex="-1"></a><span class="co">#&gt; 3    0    1</span></span>
+<span id="cb8-19"><a href="#cb8-19" tabindex="-1"></a><span class="co">#&gt; 4    1    0</span></span>
+<span id="cb8-20"><a href="#cb8-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-21"><a href="#cb8-21" tabindex="-1"></a><span class="co">#&gt; nodeid=6</span></span>
+<span id="cb8-22"><a href="#cb8-22" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb8-23"><a href="#cb8-23" tabindex="-1"></a><span class="co">#&gt; 1    1    0</span></span>
+<span id="cb8-24"><a href="#cb8-24" tabindex="-1"></a><span class="co">#&gt; 2    0    1</span></span>
+<span id="cb8-25"><a href="#cb8-25" tabindex="-1"></a><span class="co">#&gt; 3    0    0</span></span>
+<span id="cb8-26"><a href="#cb8-26" tabindex="-1"></a><span class="co">#&gt; 4    0    0</span></span>
+<span id="cb8-27"><a href="#cb8-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb8-28"><a href="#cb8-28" tabindex="-1"></a><span class="co">#&gt; nodeid=7</span></span>
+<span id="cb8-29"><a href="#cb8-29" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb8-30"><a href="#cb8-30" tabindex="-1"></a><span class="co">#&gt; 1    0    1</span></span>
+<span id="cb8-31"><a href="#cb8-31" tabindex="-1"></a><span class="co">#&gt; 2    0    1</span></span>
+<span id="cb8-32"><a href="#cb8-32" tabindex="-1"></a><span class="co">#&gt; 3    1    0</span></span>
+<span id="cb8-33"><a href="#cb8-33" tabindex="-1"></a><span class="co">#&gt; 4    0    0</span></span>
+<span id="cb8-34"><a href="#cb8-34" tabindex="-1"></a><span class="fu">plot</span>(rslt_one<span class="sc">$</span>topolo)</span>
+<span id="cb8-35"><a href="#cb8-35" tabindex="-1"></a><span class="fu">nodelabels</span>()</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="fig-4b-servin-et-al.-2004" class="section level3">
+<h3>4.2 Fig 4b (Servin et al., 2004)</h3>
+<p>Fig 4b in Servin et al. (2004) corresponds to
+<code>cross_id = 6</code> in the above <code>gpyramid_all</code>
+object.</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" tabindex="-1"></a>rslt_one <span class="ot">&lt;-</span> <span class="fu">getFromAll</span>(rslt, <span class="at">cross_id =</span> <span class="dv">6</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" tabindex="-1"></a><span class="fu">summary</span>(rslt_one)</span>
+<span id="cb9-3"><a href="#cb9-3" tabindex="-1"></a><span class="co">#&gt; Number of necessary plants for each crossing</span></span>
+<span id="cb9-4"><a href="#cb9-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-5"><a href="#cb9-5" tabindex="-1"></a><span class="co">#&gt;         nodeid n_plant</span></span>
+<span id="cb9-6"><a href="#cb9-6" tabindex="-1"></a><span class="co">#&gt; 1       node_7       1</span></span>
+<span id="cb9-7"><a href="#cb9-7" tabindex="-1"></a><span class="co">#&gt; 2       node_6       1</span></span>
+<span id="cb9-8"><a href="#cb9-8" tabindex="-1"></a><span class="co">#&gt; 3       node_5     394</span></span>
+<span id="cb9-9"><a href="#cb9-9" tabindex="-1"></a><span class="co">#&gt; 4   last cross     500</span></span>
+<span id="cb9-10"><a href="#cb9-10" tabindex="-1"></a><span class="co">#&gt; 5 last selfing      65</span></span>
+<span id="cb9-11"><a href="#cb9-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-12"><a href="#cb9-12" tabindex="-1"></a><span class="co">#&gt; Target haplotype of crossing</span></span>
+<span id="cb9-13"><a href="#cb9-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-14"><a href="#cb9-14" tabindex="-1"></a><span class="co">#&gt; nodeid=5</span></span>
+<span id="cb9-15"><a href="#cb9-15" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb9-16"><a href="#cb9-16" tabindex="-1"></a><span class="co">#&gt; 1    0    1</span></span>
+<span id="cb9-17"><a href="#cb9-17" tabindex="-1"></a><span class="co">#&gt; 2    1    0</span></span>
+<span id="cb9-18"><a href="#cb9-18" tabindex="-1"></a><span class="co">#&gt; 3    1    0</span></span>
+<span id="cb9-19"><a href="#cb9-19" tabindex="-1"></a><span class="co">#&gt; 4    0    1</span></span>
+<span id="cb9-20"><a href="#cb9-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-21"><a href="#cb9-21" tabindex="-1"></a><span class="co">#&gt; nodeid=6</span></span>
+<span id="cb9-22"><a href="#cb9-22" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb9-23"><a href="#cb9-23" tabindex="-1"></a><span class="co">#&gt; 1    0    0</span></span>
+<span id="cb9-24"><a href="#cb9-24" tabindex="-1"></a><span class="co">#&gt; 2    1    0</span></span>
+<span id="cb9-25"><a href="#cb9-25" tabindex="-1"></a><span class="co">#&gt; 3    0    1</span></span>
+<span id="cb9-26"><a href="#cb9-26" tabindex="-1"></a><span class="co">#&gt; 4    0    0</span></span>
+<span id="cb9-27"><a href="#cb9-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb9-28"><a href="#cb9-28" tabindex="-1"></a><span class="co">#&gt; nodeid=7</span></span>
+<span id="cb9-29"><a href="#cb9-29" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb9-30"><a href="#cb9-30" tabindex="-1"></a><span class="co">#&gt; 1    1    0</span></span>
+<span id="cb9-31"><a href="#cb9-31" tabindex="-1"></a><span class="co">#&gt; 2    0    0</span></span>
+<span id="cb9-32"><a href="#cb9-32" tabindex="-1"></a><span class="co">#&gt; 3    0    0</span></span>
+<span id="cb9-33"><a href="#cb9-33" tabindex="-1"></a><span class="co">#&gt; 4    0    1</span></span>
+<span id="cb9-34"><a href="#cb9-34" tabindex="-1"></a><span class="fu">plot</span>(rslt_one<span class="sc">$</span>topolo)</span>
+<span id="cb9-35"><a href="#cb9-35" tabindex="-1"></a><span class="fu">nodelabels</span>()</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+</div>
+<div id="fig-4c-servin-et-al.-2004" class="section level3">
+<h3>4.3 Fig 4c (Servin et al., 2004)</h3>
+<p>Fig 4c in Servin et al. (2004) corresponds to
+<code>cross_id = 13</code> in the above <code>gpyramid_all</code>
+object.</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" tabindex="-1"></a>rslt_one <span class="ot">&lt;-</span> <span class="fu">getFromAll</span>(rslt, <span class="at">cross_id =</span> <span class="dv">13</span>)</span>
+<span id="cb10-2"><a href="#cb10-2" tabindex="-1"></a><span class="fu">summary</span>(rslt_one)</span>
+<span id="cb10-3"><a href="#cb10-3" tabindex="-1"></a><span class="co">#&gt; Number of necessary plants for each crossing</span></span>
+<span id="cb10-4"><a href="#cb10-4" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-5"><a href="#cb10-5" tabindex="-1"></a><span class="co">#&gt;         nodeid n_plant</span></span>
+<span id="cb10-6"><a href="#cb10-6" tabindex="-1"></a><span class="co">#&gt; 1       node_7       1</span></span>
+<span id="cb10-7"><a href="#cb10-7" tabindex="-1"></a><span class="co">#&gt; 2       node_6       1</span></span>
+<span id="cb10-8"><a href="#cb10-8" tabindex="-1"></a><span class="co">#&gt; 3       node_5     837</span></span>
+<span id="cb10-9"><a href="#cb10-9" tabindex="-1"></a><span class="co">#&gt; 4   last cross      97</span></span>
+<span id="cb10-10"><a href="#cb10-10" tabindex="-1"></a><span class="co">#&gt; 5 last selfing      65</span></span>
+<span id="cb10-11"><a href="#cb10-11" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-12"><a href="#cb10-12" tabindex="-1"></a><span class="co">#&gt; Target haplotype of crossing</span></span>
+<span id="cb10-13"><a href="#cb10-13" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-14"><a href="#cb10-14" tabindex="-1"></a><span class="co">#&gt; nodeid=5</span></span>
+<span id="cb10-15"><a href="#cb10-15" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb10-16"><a href="#cb10-16" tabindex="-1"></a><span class="co">#&gt; 1    1    0</span></span>
+<span id="cb10-17"><a href="#cb10-17" tabindex="-1"></a><span class="co">#&gt; 2    1    0</span></span>
+<span id="cb10-18"><a href="#cb10-18" tabindex="-1"></a><span class="co">#&gt; 3    0    1</span></span>
+<span id="cb10-19"><a href="#cb10-19" tabindex="-1"></a><span class="co">#&gt; 4    0    1</span></span>
+<span id="cb10-20"><a href="#cb10-20" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-21"><a href="#cb10-21" tabindex="-1"></a><span class="co">#&gt; nodeid=6</span></span>
+<span id="cb10-22"><a href="#cb10-22" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb10-23"><a href="#cb10-23" tabindex="-1"></a><span class="co">#&gt; 1    1    0</span></span>
+<span id="cb10-24"><a href="#cb10-24" tabindex="-1"></a><span class="co">#&gt; 2    0    1</span></span>
+<span id="cb10-25"><a href="#cb10-25" tabindex="-1"></a><span class="co">#&gt; 3    0    0</span></span>
+<span id="cb10-26"><a href="#cb10-26" tabindex="-1"></a><span class="co">#&gt; 4    0    0</span></span>
+<span id="cb10-27"><a href="#cb10-27" tabindex="-1"></a><span class="co">#&gt; </span></span>
+<span id="cb10-28"><a href="#cb10-28" tabindex="-1"></a><span class="co">#&gt; nodeid=7</span></span>
+<span id="cb10-29"><a href="#cb10-29" tabindex="-1"></a><span class="co">#&gt;   hap1 hap2</span></span>
+<span id="cb10-30"><a href="#cb10-30" tabindex="-1"></a><span class="co">#&gt; 1    0    0</span></span>
+<span id="cb10-31"><a href="#cb10-31" tabindex="-1"></a><span class="co">#&gt; 2    0    0</span></span>
+<span id="cb10-32"><a href="#cb10-32" tabindex="-1"></a><span class="co">#&gt; 3    1    0</span></span>
+<span id="cb10-33"><a href="#cb10-33" tabindex="-1"></a><span class="co">#&gt; 4    0    1</span></span>
+<span id="cb10-34"><a href="#cb10-34" tabindex="-1"></a><span class="fu">plot</span>(rslt_one<span class="sc">$</span>topolo)</span>
+<span id="cb10-35"><a href="#cb10-35" tabindex="-1"></a><span class="fu">nodelabels</span>()</span></code></pre></div>
+<p><img role="img" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAYAAAAGACAMAAACTGUWNAAAAtFBMVEUAAAAAADQAADoAAFwAAGYAMYEAOpAAV6QAZrYnAAAnADQnMTQnesU6AAA6ADo6OgA6OmY6ZrY6kNtFAABFmuZhMQBhueZmAABmOgBmkNtmtttmtv98VwB82KR82OaQOgCQkGaQ2/+UejSU2OatmlytuYGt2KSt2MWt2Oa2ZgC2Zjq2kGa2kJC229u22/+2///bkDrbkGbbtmbbtpDb25Db////tmb/25D/27b//7b//9v///+JICmyAAAACXBIWXMAAA7DAAAOwwHHb6hkAAAHQ0lEQVR4nO3dXVfUVhxG8Qgq2jp9ASpWqLSIVGxr6RvIzPf/Xk3mVa4gk+Tsx5X9u9KLYf3PbEgy6DqnmglV0QOMnQFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGYAmAFgBoAZAGaAPk1Pn7V9iQH6dFntt32JAXp0VVXHbV9jgI6unv5Xf+c//rP+4/XOzzu/tH29ATq6PTqeXc3f95vJ8bxGOyMMUPWq/hH4d9Jc+W+P9re4B48yQL9f7mZSNW978+bXDehpvgQ9L3l6Or8BXNZXn/oiRE/zJeh5yVdVcwe4PVpckfwccL9+l3xd7V+u3vXL9vdgA3R0e/SsfvxcPHxucw82QDfzG8D0dHHv3eYebABa1jRFZC05a5oispacNU0RWUvOmqaIrCVnTVNE1pKzpikia8lZ0xSRteSsaYrIWnLWNEVkLTlrmiKylpw1TRFZS86apoisJWdNU0TWkrOmKSJryVnTFJG15KxpBnX3f5OkyJlkcNX7jZxl50wyOAPADACrA5wv7wCHOcvOmWRwq5+Ai4M9fwIIqwBnu28MQFgGePf8hfcAxDLASf0DMIYA/f4v/F4s7wAvxvEUlLPElUWA80cvDcBYBDh58tYAjGpzBTIAoVo8Ax0aAFJtbgEGIFSrT2EGYIzsl3E5S1y585mAHmZtRAFWsiYzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAvfn0qqq+z9k7enQBbib7s09HORu3ji7AfNfW6/k2xm0YoKPPzg9o/maA+/U72eb8gNo/k5wjTIID9Gp9fkCzjXT7I2TGGKBny/MDGtPLoCNMRhNgeX7A3Ba7Rxugq8X5AQsGKG95fsDi8Iybb7wEFbY+P+Dy6cf5Z7G2DNDJ5vyA6YdJtfO6/VcwAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADADr/33K3BUm1gABIvdFimUAmAFggwS4OGiu/3sGeIBBArz76qU/AQ80SIDzxd6QBniAQQKc7XkPeKhBApx8Xd8CsnaJjzVEgIuDZofyk6iDKmIN9xh6HnVUS6zhAjT7lBvgXgMGqJ9FDXCvIQIs9uj3EvQgwzwFNY+h3oQfZJhL0En9GHroY+hD+Ms4mP8gA/OfJGEGgBkAZgCYAWAGgBkAZgCYAWAGgBkAZgCYAWAGgBkAZgCYAWAGgBmgN39Pqp0fW7/KAH25rl7PPrlxK2Z62uwg7fb1xa3OD5j+3mya6wEOxd05P2B6+rTtITIjDDDY+QGzTYkW0/S8uuG/cGc9T7Y5P2D6YeeYnqbAF+6s58nW5wdMT9t//xugu9X5Abevtnn/DdDV8vyA+mb8+CM/TYkv3Fmvk23OD9jq+98AHa3PD7g9mj8Ttf4YYACaAWAGgBkAZgCYAWAGgBkAZgCYAWAGgBkAZgCYAWAGgBkANqIAmfvojClA5E5SBoAZADa2AO+ehx1sMLIA50/evr842DMAoQ7w6w/Nnu5nu29yphtXgMCjPcYV4Hz3p4P5yQY50w0XIE998al239TXoVHcA/I0AR69XGwrnrPsnEkGV81vv4uTDXKWnTPJ4NbHO9W34pxl50wyuPkJc4degjDNB7Gz+oNY82EgZ9k5kwxu/quI82osj6F5RvbLuDx3PhPQw6zlTFJM1pKzpikia8lZ0xSRteSsaYrIWnLWNEVkLTlrmiKylpw1TRFZS86apoisJWdNU0TWkrOmKSJryVnTFJG15KxpishactY0RWQtOWuaIrKWnDVNEVlLzpqmiKwlZ01TRNaSs6YpImvJWdMUMeCSr1tvHW2APt1MWh8fYIAe3Uyq49YvMkBHq/MDZtPfJt9usXmrATpanx/w13d/tD8/Y5wBevX5+QGXz7aYpt/FjdBn5wectr8HG6Cz9fkBdYrj9i83QFer8wNmi13U2zJAR6vzA2bLB6K2DNDN+vyA1UlibRmgk/X5AbOmxRb3YAPQDAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAMwAMAPADAAzAOx/+K+CqE5KHR8AAAAASUVORK5CYII=" /><!-- --></p>
+</div>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
