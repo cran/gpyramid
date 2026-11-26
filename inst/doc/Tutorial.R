@@ -28,7 +28,8 @@ position_df <- data.frame(Gene = c("gene1", "gene2", "gene3", "gene4", "gene5", 
 position_df
 
 ## ----r3-----------------------------------------------------------------------
-gene_dat <- util_haplo(line_df, target = "A", non_target = "B", hetero = "H", line_cul = "line")
+gene_dat <- util_haplo(line_df, target = "A", non_target = "B", hetero = "H", 
+                       line_cul = "line", assume_coupling = TRUE)
 
 gene_df1 <- gene_dat[[1]]
 gene_df2 <- gene_dat[[2]]
@@ -54,7 +55,7 @@ cost_rslt
 
 ## -----------------------------------------------------------------------------
 cost_all <- cost_rslt$cost_all
-plot(x = cost_all$n_parent, y = cost_all$N_total, 
+plot(x = cost_all$n_generation, y = cost_all$N_total, 
      log = "y", xlab = "Number of generations", ylab = "Number of individuals")
 
 ## -----------------------------------------------------------------------------

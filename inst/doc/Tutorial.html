@@ -385,37 +385,43 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <span id="cb3-11"><a href="#cb3-11" tabindex="-1"></a><span class="co">#&gt; 6 gene6   6  0</span></span>
 <span id="cb3-12"><a href="#cb3-12" tabindex="-1"></a><span class="co">#&gt; 7 gene7   7  0</span></span></code></pre></div>
 </div>
-<div id="preprosessing" class="section level3">
-<h3>2.3 Preprosessing</h3>
-<div id="generate-haplotype-dataframe-from-row-data" class="section level4">
-<h4>Generate haplotype dataframe from row data</h4>
-<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>gene_dat <span class="ot">&lt;-</span> <span class="fu">util_haplo</span>(line_df, <span class="at">target =</span> <span class="st">&quot;A&quot;</span>, <span class="at">non_target =</span> <span class="st">&quot;B&quot;</span>, <span class="at">hetero =</span> <span class="st">&quot;H&quot;</span>, <span class="at">line_cul =</span> <span class="st">&quot;line&quot;</span>)</span>
-<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a></span>
-<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a>gene_df1 <span class="ot">&lt;-</span> gene_dat[[<span class="dv">1</span>]]</span>
-<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>gene_df2 <span class="ot">&lt;-</span> gene_dat[[<span class="dv">2</span>]]</span>
-<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>line_id <span class="ot">&lt;-</span> gene_dat[[<span class="dv">3</span>]]</span>
-<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a></span>
-<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a><span class="fu">colnames</span>(gene_df1) <span class="ot">&lt;-</span> line_id</span>
-<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="fu">colnames</span>(gene_df2) <span class="ot">&lt;-</span> line_id</span>
-<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a></span>
-<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a>gene_df1</span>
-<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a><span class="co">#&gt;      x1 x2 x3 x4 x5 x6</span></span>
-<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt; [1,]  1  1  1  0  0  0</span></span>
-<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; [2,]  1  1  1  0  0  1</span></span>
-<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; [3,]  1  1  0  1  1  1</span></span>
-<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; [4,]  1  0  0  0  1  0</span></span>
-<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; [5,]  1  1  0  1  0  0</span></span>
-<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; [6,]  0  1  0  1  0  0</span></span>
-<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; [7,]  0  0  0  0  0  1</span></span>
-<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a>gene_df2</span>
-<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a><span class="co">#&gt;      x1 x2 x3 x4 x5 x6</span></span>
-<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt; [1,]  0  0  1  0  0  0</span></span>
-<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; [2,]  0  0  1  0  0  1</span></span>
-<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt; [3,]  0  0  0  1  1  1</span></span>
-<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#&gt; [4,]  0  0  0  0  1  0</span></span>
-<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co">#&gt; [5,]  0  0  0  1  0  0</span></span>
-<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a><span class="co">#&gt; [6,]  0  1  0  1  0  0</span></span>
-<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a><span class="co">#&gt; [7,]  0  0  0  0  0  1</span></span></code></pre></div>
+<div id="preprocessing" class="section level3">
+<h3>2.3 Preprocessing</h3>
+<div id="generate-haplotype-dataframe-from-raw-data" class="section level4">
+<h4>Generate haplotype dataframe from raw data</h4>
+<p>In this example, all target loci are located on different
+chromosomes. Therefore, the linkage phase among heterozygous loci does
+not affect the calculation. The argument
+<code>assume_coupling = TRUE</code> is specified to suppress the warning
+issued by <code>util_haplo</code>.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" tabindex="-1"></a>gene_dat <span class="ot">&lt;-</span> <span class="fu">util_haplo</span>(line_df, <span class="at">target =</span> <span class="st">&quot;A&quot;</span>, <span class="at">non_target =</span> <span class="st">&quot;B&quot;</span>, <span class="at">hetero =</span> <span class="st">&quot;H&quot;</span>, </span>
+<span id="cb4-2"><a href="#cb4-2" tabindex="-1"></a>                       <span class="at">line_cul =</span> <span class="st">&quot;line&quot;</span>, <span class="at">assume_coupling =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" tabindex="-1"></a></span>
+<span id="cb4-4"><a href="#cb4-4" tabindex="-1"></a>gene_df1 <span class="ot">&lt;-</span> gene_dat[[<span class="dv">1</span>]]</span>
+<span id="cb4-5"><a href="#cb4-5" tabindex="-1"></a>gene_df2 <span class="ot">&lt;-</span> gene_dat[[<span class="dv">2</span>]]</span>
+<span id="cb4-6"><a href="#cb4-6" tabindex="-1"></a>line_id <span class="ot">&lt;-</span> gene_dat[[<span class="dv">3</span>]]</span>
+<span id="cb4-7"><a href="#cb4-7" tabindex="-1"></a></span>
+<span id="cb4-8"><a href="#cb4-8" tabindex="-1"></a><span class="fu">colnames</span>(gene_df1) <span class="ot">&lt;-</span> line_id</span>
+<span id="cb4-9"><a href="#cb4-9" tabindex="-1"></a><span class="fu">colnames</span>(gene_df2) <span class="ot">&lt;-</span> line_id</span>
+<span id="cb4-10"><a href="#cb4-10" tabindex="-1"></a></span>
+<span id="cb4-11"><a href="#cb4-11" tabindex="-1"></a>gene_df1</span>
+<span id="cb4-12"><a href="#cb4-12" tabindex="-1"></a><span class="co">#&gt;      x1 x2 x3 x4 x5 x6</span></span>
+<span id="cb4-13"><a href="#cb4-13" tabindex="-1"></a><span class="co">#&gt; [1,]  1  1  1  0  0  0</span></span>
+<span id="cb4-14"><a href="#cb4-14" tabindex="-1"></a><span class="co">#&gt; [2,]  1  1  1  0  0  1</span></span>
+<span id="cb4-15"><a href="#cb4-15" tabindex="-1"></a><span class="co">#&gt; [3,]  1  1  0  1  1  1</span></span>
+<span id="cb4-16"><a href="#cb4-16" tabindex="-1"></a><span class="co">#&gt; [4,]  1  0  0  0  1  0</span></span>
+<span id="cb4-17"><a href="#cb4-17" tabindex="-1"></a><span class="co">#&gt; [5,]  1  1  0  1  0  0</span></span>
+<span id="cb4-18"><a href="#cb4-18" tabindex="-1"></a><span class="co">#&gt; [6,]  0  1  0  1  0  0</span></span>
+<span id="cb4-19"><a href="#cb4-19" tabindex="-1"></a><span class="co">#&gt; [7,]  0  0  0  0  0  1</span></span>
+<span id="cb4-20"><a href="#cb4-20" tabindex="-1"></a>gene_df2</span>
+<span id="cb4-21"><a href="#cb4-21" tabindex="-1"></a><span class="co">#&gt;      x1 x2 x3 x4 x5 x6</span></span>
+<span id="cb4-22"><a href="#cb4-22" tabindex="-1"></a><span class="co">#&gt; [1,]  0  0  1  0  0  0</span></span>
+<span id="cb4-23"><a href="#cb4-23" tabindex="-1"></a><span class="co">#&gt; [2,]  0  0  1  0  0  1</span></span>
+<span id="cb4-24"><a href="#cb4-24" tabindex="-1"></a><span class="co">#&gt; [3,]  0  0  0  1  1  1</span></span>
+<span id="cb4-25"><a href="#cb4-25" tabindex="-1"></a><span class="co">#&gt; [4,]  0  0  0  0  1  0</span></span>
+<span id="cb4-26"><a href="#cb4-26" tabindex="-1"></a><span class="co">#&gt; [5,]  0  0  0  1  0  0</span></span>
+<span id="cb4-27"><a href="#cb4-27" tabindex="-1"></a><span class="co">#&gt; [6,]  0  1  0  1  0  0</span></span>
+<span id="cb4-28"><a href="#cb4-28" tabindex="-1"></a><span class="co">#&gt; [7,]  0  0  0  0  0  1</span></span></code></pre></div>
 </div>
 <div id="generate-recombination-probability-matrix-from-raw-data" class="section level4">
 <h4>Generate recombination probability matrix from raw data</h4>
@@ -435,8 +441,8 @@ code > span.er { color: #a61717; background-color: #e3d2d2; }
 <div id="find-parent-sets-from-candidate-lines-cultivars" class="section level2">
 <h2>3. Find parent sets from candidate lines (cultivars)</h2>
 <p>From candidate lines, <code>findPset</code> function returns the
-parent sets for gene pyramidding.</p>
-<p>In this example, there are 4 sets for gene pyramidding.</p>
+parent sets for gene pyramiding.</p>
+<p>In this example, there are 4 sets for gene pyramiding.</p>
 <div class="sourceCode" id="cb6"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" tabindex="-1"></a>line_comb_lis <span class="ot">&lt;-</span> <span class="fu">findPset</span>(gene_df1, gene_df2, line_id)</span>
 <span id="cb6-2"><a href="#cb6-2" tabindex="-1"></a>line_comb_lis</span>
 <span id="cb6-3"><a href="#cb6-3" tabindex="-1"></a><span class="co">#&gt; [[1]]</span></span>
@@ -459,15 +465,15 @@ generations</h2>
 <p><code>calcCostAll</code> function calculates the number of necessary
 individuals and generations as the crossing cost for all the crossing
 schemes.</p>
-<p>Given parent sets for gene pyramidding, <code>calCostAll</code>
+<p>Given parent sets for gene pyramiding, <code>calcCostAll</code>
 function simulates all the crossing schemes and calculates the number of
 necessary individuals and generations as the cost of gene
-pyramidding.</p>
+pyramiding.</p>
 <p><code>calcCostAll</code> function returns the
 <code>gpyramid_all</code> object, which contains information of all the
 crossing schemes.</p>
-<p>Here, <code>getFromAll</code> function get one crossing scheme from
-<code>gpyramid_all</code> object.</p>
+<p>Here, <code>getFromAll</code> function retrieves a selected crossing
+scheme from the <code>gpyramid_all</code> object.</p>
 <div class="sourceCode" id="cb7"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" tabindex="-1"></a>cost_rslt <span class="ot">&lt;-</span> <span class="fu">calcCostAll</span>(line_comb_lis, gene_df1, gene_df2, recom_mat, <span class="at">prob_total =</span> <span class="fl">0.99</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" tabindex="-1"></a>cost_rslt</span>
 <span id="cb7-3"><a href="#cb7-3" tabindex="-1"></a><span class="co">#&gt; # Head of the summary table</span></span>
@@ -485,14 +491,14 @@ crossing schemes.</p>
 </div>
 <div id="plot-cost-of-each-crossing-scheme" class="section level3">
 <h3>4.2 Plot cost of each crossing scheme</h3>
-<p>The output of <code>calCostAll</code> function contains the cost of
+<p>The output of <code>calcCostAll</code> function contains the cost of
 each crossing scheme.</p>
 <p>Here, we generate a plot of the number of necessary plants and
 generations.</p>
 <div class="sourceCode" id="cb8"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" tabindex="-1"></a>cost_all <span class="ot">&lt;-</span> cost_rslt<span class="sc">$</span>cost_all</span>
-<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> cost_all<span class="sc">$</span>n_parent, <span class="at">y =</span> cost_all<span class="sc">$</span>N_total, </span>
+<span id="cb8-2"><a href="#cb8-2" tabindex="-1"></a><span class="fu">plot</span>(<span class="at">x =</span> cost_all<span class="sc">$</span>n_generation, <span class="at">y =</span> cost_all<span class="sc">$</span>N_total, </span>
 <span id="cb8-3"><a href="#cb8-3" tabindex="-1"></a>     <span class="at">log =</span> <span class="st">&quot;y&quot;</span>, <span class="at">xlab =</span> <span class="st">&quot;Number of generations&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Number of individuals&quot;</span>)</span></code></pre></div>
-<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
+<p><img role="img" src="data:image/png;base64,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" /><!-- --></p>
 </div>
 <div id="select-the-most-cost-effective-crossing-strategy" class="section level3">
 <h3>4.3 Select the most cost-effective crossing strategy</h3>

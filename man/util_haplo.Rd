@@ -4,7 +4,7 @@
 \alias{util_haplo}
 \title{Util fuunction to generate haplotype dataframe from raw data.}
 \usage{
-util_haplo(in_df, target, non_target, hetero, line_cul)
+util_haplo(in_df, target, non_target, hetero, line_cul, assume_coupling = NULL)
 }
 \arguments{
 \item{in_df}{Data frame of raw data.}
@@ -16,6 +16,12 @@ util_haplo(in_df, target, non_target, hetero, line_cul)
 \item{hetero}{Character of genotype of heterozygote.}
 
 \item{line_cul}{Column name containing line identifiers.}
+
+\item{assume_coupling}{Logical or NULL.
+If NULL (default), a warning is issued when multiple heterozygous loci are
+detected in the same genotype.
+If TRUE, the coupling-phase assumption is accepted.
+If FALSE, the function stops when multiple heterozygous loci are detected.}
 }
 \value{
 A list of genotype and line names for downstream analysis. This is a list with the following components:
@@ -26,6 +32,21 @@ A list of genotype and line names for downstream analysis. This is a list with t
 \description{
 Util fuunction to generate haplotype dataframe from raw data.
 }
+\details{
+At heterozygous loci, the target allele is assigned to the
+first haplotype and the non-target allele to the second.
+Therefore, when multiple heterozygous loci occur on the same
+chromosome, the function assumes that their target alleles are
+in coupling phase.
+
+If the linkage phase is unknown or differs from this assumption, users should
+provide phased haplotype data directly instead of using this function.
+
+Because chromosome information is not provided,
+the warning is issued whenever multiple heterozygous
+loci are detected in the same genotype, regardless
+of their chromosomal locations.
+}
 \examples{
 in_df <- data.frame(line = c("CV1", "CV2", "CV3", "CV4", "CV5"),
                     gene1 = c("A", "A", "B", "B", "A"),
@@ -33,6 +54,7 @@ in_df <- data.frame(line = c("CV1", "CV2", "CV3", "CV4", "CV5"),
                     gene3 = c("A", "A", "H", "H", "A"),
                     gene4 = c("A", "B", "H", "A", "B"))
 
-util_haplo(in_df, target = "A", non_target = "B", hetero = "H", line_cul = "line")
+util_haplo(in_df, target = "A", non_target = "B", hetero = "H", line_cul = "line",
+           assume_coupling = TRUE)
 
 }

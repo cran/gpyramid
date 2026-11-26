@@ -5,6 +5,11 @@
 #' @param non_target Character of genotype which is not the target of gene pyramiding.
 #' @param hetero Character of genotype of heterozygote.
 #' @param line_cul Column name containing line identifiers.
+#' @param assume_coupling Logical or NULL.
+#' If NULL (default), a warning is issued when multiple heterozygous loci are
+#' detected in the same genotype.
+#' If TRUE, the coupling-phase assumption is accepted.
+#' If FALSE, the function stops when multiple heterozygous loci are detected.
 #'
 #' @returns A list of genotype and line names for downstream analysis. This is a list with the following components:
 #' * `gene_df1` (`data frame`): One set of haplotype. Values take 1 (target allele) or 0 (non-target).
@@ -17,13 +22,61 @@
 #'                     gene3 = c("A", "A", "H", "H", "A"),
 #'                     gene4 = c("A", "B", "H", "A", "B"))
 #'
-#' util_haplo(in_df, target = "A", non_target = "B", hetero = "H", line_cul = "line")
+#' util_haplo(in_df, target = "A", non_target = "B", hetero = "H", line_cul = "line",
+#'            assume_coupling = TRUE)
+#'
+#' @details
+#' At heterozygous loci, the target allele is assigned to the
+#' first haplotype and the non-target allele to the second.
+#' Therefore, when multiple heterozygous loci occur on the same
+#' chromosome, the function assumes that their target alleles are
+#' in coupling phase.
+#'
+#' If the linkage phase is unknown or differs from this assumption, users should
+#' provide phased haplotype data directly instead of using this function.
+#'
+#' Because chromosome information is not provided,
+#' the warning is issued whenever multiple heterozygous
+#' loci are detected in the same genotype, regardless
+#' of their chromosomal locations.
 #'
 #' @export
 
-util_haplo <- function(in_df, target, non_target, hetero, line_cul){
+util_haplo <- function(in_df, target, non_target, hetero, line_cul,
+                       assume_coupling = NULL){
+
+  if (!is.null(assume_coupling) &&
+      !identical(assume_coupling, TRUE) &&
+      !identical(assume_coupling, FALSE)) {
+    stop("assume_coupling must be NULL, TRUE, or FALSE.")
+  }
+
   line_id <- in_df[, line_cul]
   in_df <- in_df[, !colnames(in_df) == line_cul]
+
+  # Check the assumption of coupling phase
+  n_hetero <- rowSums(in_df == hetero, na.rm = TRUE)
+
+  if (any(n_hetero >= 2)) {
+
+    if (is.null(assume_coupling)) {
+      warning(
+        "Multiple heterozygous loci were detected. ",
+        "Target alleles are assigned to the first haplotype, ",
+        "assuming coupling phase for linked loci. ",
+        "Set assume_coupling = TRUE to accept this assumption.",
+        call. = FALSE
+      )
+
+    } else if (identical(assume_coupling, FALSE)) {
+      stop(
+        "Multiple heterozygous loci were detected. ",
+        "Please provide phased haplotype data directly.",
+        call. = FALSE
+      )
+    }
+  }
+
   gene_df1 <- matrix(0, nrow = nrow(in_df), ncol = ncol(in_df))
   gene_df2 <- matrix(0, nrow = nrow(in_df), ncol = ncol(in_df))
 
